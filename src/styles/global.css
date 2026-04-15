@@ -1,0 +1,117 @@
+/* =============================================
+   IMPORT — Fontes técnicas / industriais
+   ============================================= */
+@import url('https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;600&family=IBM+Plex+Sans:wght@300;400;600;700&display=swap');
+
+/* =============================================
+   VARIÁVEIS — Paleta NOC (dark industrial)
+   ============================================= */
+:root {
+  /* Cores base — fundo escuro com camadas */
+  --bg-base:      #0d0f14;
+  --bg-surface:   #141720;
+  --bg-elevated:  #1a1e2a;
+  --bg-hover:     #1f2435;
+  --border:       #252a38;
+  --border-light: #2e3448;
+
+  /* Acento principal — ciano elétrico (NOC/telecom) */
+  --acento:        #00c8ff;
+  --acento-dim:    rgba(0, 200, 255, 0.12);
+  --acento-glow:   rgba(0, 200, 255, 0.25);
+
+  /* Roxo original mantido como cor secundária */
+  --roxo:          #7c5cbf;
+  --roxo-light:    rgba(124, 92, 191, 0.15);
+
+  /* Semânticas */
+  --verde:         #00e5a0;
+  --verde-dim:     rgba(0, 229, 160, 0.12);
+  --vermelho:      #ff4d4d;
+  --vermelho-dim:  rgba(255, 77, 77, 0.12);
+  --amarelo:       #ffb020;
+  --amarelo-dim:   rgba(255, 176, 32, 0.12);
+
+  /* Texto */
+  --texto:         #e2e8f0;
+  --texto-dim:     #8892a4;
+  --texto-muted:   #4a526a;
+
+  /* Tipografia */
+  --font-body:    'IBM Plex Sans', system-ui, sans-serif;
+  --font-mono:    'IBM Plex Mono', 'Courier New', monospace;
+
+  /* Utilitários */
+  --radius-sm:   4px;
+  --radius:      6px;
+  --radius-lg:   10px;
+  --sombra:      0 4px 24px rgba(0,0,0,0.4);
+  --sombra-sm:   0 2px 8px rgba(0,0,0,0.3);
+  --glow-acento: 0 0 12px rgba(0, 200, 255, 0.3);
+  --glow-verde:  0 0 12px rgba(0, 229, 160, 0.3);
+}
+
+/* =============================================
+   RESET
+   ============================================= */
+*, *::before, *::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: var(--font-body);
+  background: var(--bg-base);
+  color: var(--texto);
+  font-size: 13px;
+  min-height: 100vh;
+  -webkit-font-smoothing: antialiased;
+  /* Textura sutil de grid */
+  background-image:
+    linear-gradient(rgba(0,200,255,0.015) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(0,200,255,0.015) 1px, transparent 1px);
+  background-size: 32px 32px;
+}
+
+button {
+  cursor: pointer;
+  font-family: var(--font-body);
+}
+
+table {
+  border-collapse: collapse;
+  width: 100%;
+}
+
+/* =============================================
+   UTILITÁRIOS
+   ============================================= */
+.text-verde    { color: var(--verde); }
+.text-vermelho { color: var(--vermelho); }
+.text-amarelo  { color: var(--amarelo); }
+.text-acento   { color: var(--acento); }
+.text-bold     { font-weight: 700; }
+.text-mono     { font-family: var(--font-mono); }
+.text-center   { text-align: center; }
+
+.badge {
+  display: inline-block;
+  padding: 2px 8px;
+  border-radius: 2px;
+  font-size: 10px;
+  font-weight: 600;
+  font-family: var(--font-mono);
+  letter-spacing: 0.5px;
+  text-transform: uppercase;
+}
+.badge-verde    { background: var(--verde-dim);    color: var(--verde);    border: 1px solid rgba(0,229,160,0.3); }
+.badge-vermelho { background: var(--vermelho-dim); color: var(--vermelho); border: 1px solid rgba(255,77,77,0.3); }
+.badge-amarelo  { background: var(--amarelo-dim);  color: var(--amarelo);  border: 1px solid rgba(255,176,32,0.3); }
+
+/* Linha separadora com glow */
+.divider {
+  border: none;
+  border-top: 1px solid var(--border);
+  margin: 16px 0;
+}

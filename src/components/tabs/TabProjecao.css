@@ -1,0 +1,53 @@
+.projecao-top {
+  flex-direction: row !important;
+  align-items: flex-start;
+  gap: 16px;
+}
+
+.projecao-gauge {
+  min-width: 250px;
+  max-width: 280px;
+}
+
+/* Drill-down */
+.drill-coord {
+  cursor: pointer;
+  background: var(--bg-elevated) !important;
+  transition: background 0.1s;
+}
+
+.drill-coord:hover {
+  background: var(--bg-hover) !important;
+}
+
+.drill-coord td {
+  color: var(--acento) !important;
+  font-weight: 600;
+}
+
+.drill-toggle {
+  display: inline-block;
+  width: 16px;
+  font-size: 10px;
+  color: var(--acento);
+  opacity: 0.7;
+  font-family: var(--font-mono);
+}
+
+.drill-sup td {
+  font-size: 11px;
+  color: var(--texto-muted) !important;
+  background: var(--bg-base) !important;
+  border-left: 2px solid var(--border-light);
+  padding-left: 28px;
+}
+
+@media (max-width: 700px) {
+  .projecao-top {
+    flex-direction: column !important;
+  }
+  .projecao-gauge {
+    max-width: 100%;
+    width: 100%;
+  }
+}

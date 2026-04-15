@@ -1,0 +1,277 @@
+/* =============================================
+   LAYOUT GERAL
+   ============================================= */
+.app {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+.app-main {
+  flex: 1;
+}
+
+/* =============================================
+   HEADER — barra de comando NOC
+   ============================================= */
+.app-header {
+  background: var(--bg-surface);
+  border-bottom: 1px solid var(--border);
+  padding: 0 24px;
+  display: flex;
+  align-items: stretch;
+  justify-content: space-between;
+  gap: 16px;
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  height: 56px;
+}
+
+/* Linha de acento no topo do header */
+.app-header::before {
+  content: '';
+  position: absolute;
+  top: 0; left: 0; right: 0;
+  height: 2px;
+  background: linear-gradient(90deg, var(--acento), var(--roxo), transparent);
+}
+
+.header-brand {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+
+.header-logo {
+  font-size: 20px;
+  opacity: 0.9;
+}
+
+.header-titulo {
+  font-size: 15px;
+  font-weight: 700;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  color: var(--texto);
+  font-family: var(--font-mono);
+}
+
+.header-sub {
+  display: block;
+  font-size: 10px;
+  color: var(--acento);
+  font-family: var(--font-mono);
+  letter-spacing: 1.5px;
+  text-transform: uppercase;
+  opacity: 0.8;
+  margin-top: 1px;
+}
+
+/* Separador vertical no header */
+.header-sep {
+  width: 1px;
+  background: var(--border);
+  margin: 12px 0;
+}
+
+.header-acoes {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.btn-acao {
+  background: transparent;
+  border: 1px solid var(--border-light);
+  color: var(--texto-dim);
+  border-radius: var(--radius-sm);
+  padding: 6px 12px;
+  font-size: 11px;
+  font-weight: 600;
+  font-family: var(--font-mono);
+  letter-spacing: 0.5px;
+  text-transform: uppercase;
+  transition: all 0.15s;
+}
+
+.btn-acao:hover {
+  border-color: var(--acento);
+  color: var(--acento);
+  background: var(--acento-dim);
+  box-shadow: var(--glow-acento);
+}
+
+.btn-acao--destaque {
+  border-color: var(--verde);
+  color: var(--verde);
+  background: var(--verde-dim);
+}
+
+.btn-acao--destaque:hover {
+  background: rgba(0, 229, 160, 0.2);
+  box-shadow: var(--glow-verde);
+}
+
+/* =============================================
+   ABAS DE NAVEGAÇÃO
+   ============================================= */
+.tabs-nav {
+  display: flex;
+  background: var(--bg-surface);
+  border-bottom: 1px solid var(--border);
+  padding: 0 24px;
+  gap: 0;
+  overflow-x: auto;
+}
+
+.tab-btn {
+  background: none;
+  border: none;
+  border-bottom: 2px solid transparent;
+  padding: 14px 20px;
+  font-size: 11px;
+  font-weight: 600;
+  font-family: var(--font-mono);
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  color: var(--texto-muted);
+  transition: all 0.15s;
+  white-space: nowrap;
+  position: relative;
+}
+
+.tab-btn:hover {
+  color: var(--texto-dim);
+  background: var(--bg-hover);
+}
+
+.tab-btn.ativo {
+  color: var(--acento);
+  border-bottom-color: var(--acento);
+  background: var(--acento-dim);
+}
+
+/* =============================================
+   ESTADOS: LOADING / ERRO / BOAS-VINDAS
+   ============================================= */
+.app-loading {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  padding: 64px;
+  color: var(--acento);
+  font-family: var(--font-mono);
+  font-size: 12px;
+  letter-spacing: 1px;
+}
+
+.spinner {
+  width: 20px;
+  height: 20px;
+  border: 2px solid var(--border-light);
+  border-top-color: var(--acento);
+  border-radius: 50%;
+  animation: spin 0.6s linear infinite;
+}
+
+@keyframes spin {
+  to { transform: rotate(360deg); }
+}
+
+.app-erro {
+  margin: 16px 24px;
+  padding: 12px 16px;
+  background: var(--vermelho-dim);
+  border-left: 3px solid var(--vermelho);
+  border-radius: var(--radius-sm);
+  color: var(--vermelho);
+  font-family: var(--font-mono);
+  font-size: 12px;
+}
+
+/* =============================================
+   TELA DE BOAS-VINDAS
+   ============================================= */
+.app-boas-vindas {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 80px 24px;
+  text-align: center;
+  gap: 20px;
+  flex: 1;
+  animation: fadeIn 0.4s ease;
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(12px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+.boas-vindas-icon {
+  font-size: 48px;
+  filter: grayscale(0.3);
+  animation: pulse 3s ease-in-out infinite;
+}
+
+@keyframes pulse {
+  0%, 100% { opacity: 0.8; }
+  50%       { opacity: 1; }
+}
+
+.app-boas-vindas h2 {
+  font-size: 20px;
+  font-weight: 700;
+  font-family: var(--font-mono);
+  color: var(--acento);
+  letter-spacing: 2px;
+  text-transform: uppercase;
+}
+
+.app-boas-vindas p {
+  font-size: 13px;
+  color: var(--texto-dim);
+  max-width: 460px;
+  line-height: 1.7;
+}
+
+.app-boas-vindas ul {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 20px 28px;
+  background: var(--bg-surface);
+}
+
+.app-boas-vindas ul li {
+  font-size: 12px;
+  color: var(--texto-dim);
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-family: var(--font-mono);
+}
+
+.app-boas-vindas ul li::before {
+  content: '//';
+  color: var(--acento);
+  font-weight: 700;
+  opacity: 0.7;
+}
+
+/* =============================================
+   RESPONSIVIDADE
+   ============================================= */
+@media (max-width: 600px) {
+  .app-header   { padding: 0 14px; }
+  .header-titulo { font-size: 13px; }
+  .header-acoes { display: none; }
+  .tabs-nav     { padding: 0 14px; }
+  .tab-btn      { padding: 12px 12px; font-size: 10px; }
+}

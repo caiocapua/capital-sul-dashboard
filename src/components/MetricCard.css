@@ -1,0 +1,80 @@
+.metric-card {
+  background: var(--bg-surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 16px 18px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  min-width: 130px;
+  position: relative;
+  overflow: hidden;
+  transition: border-color 0.2s, box-shadow 0.2s;
+}
+
+.metric-card:hover {
+  border-color: var(--border-light);
+}
+
+/* Barra lateral colorida */
+.metric-card::before {
+  content: '';
+  position: absolute;
+  left: 0; top: 0; bottom: 0;
+  width: 3px;
+  background: var(--acento);
+  border-radius: var(--radius-sm) 0 0 var(--radius-sm);
+}
+
+.metric-card--verde::before   { background: var(--verde); }
+.metric-card--vermelho::before{ background: var(--vermelho); }
+.metric-card--amarelo::before { background: var(--amarelo); }
+.metric-card--roxo::before    { background: var(--roxo); }
+.metric-card--acento::before  { background: var(--acento); }
+
+/* Glow sutil no canto superior direito */
+.metric-card::after {
+  content: '';
+  position: absolute;
+  top: -20px; right: -20px;
+  width: 60px; height: 60px;
+  border-radius: 50%;
+  opacity: 0.06;
+  background: var(--acento);
+  pointer-events: none;
+}
+
+.metric-card--verde::after   { background: var(--verde); }
+.metric-card--vermelho::after{ background: var(--vermelho); }
+.metric-card--amarelo::after { background: var(--amarelo); }
+
+.metric-card__titulo {
+  font-size: 10px;
+  font-weight: 600;
+  font-family: var(--font-mono);
+  color: var(--texto-muted);
+  text-transform: uppercase;
+  letter-spacing: 0.8px;
+  line-height: 1.3;
+}
+
+.metric-card__valor {
+  font-size: 26px;
+  font-weight: 700;
+  font-family: var(--font-mono);
+  line-height: 1;
+  color: var(--texto);
+  letter-spacing: -0.5px;
+}
+
+/* Cor do valor por variante */
+.metric-card--verde    .metric-card__valor { color: var(--verde); }
+.metric-card--vermelho .metric-card__valor { color: var(--vermelho); }
+.metric-card--amarelo  .metric-card__valor { color: var(--amarelo); }
+.metric-card--acento   .metric-card__valor { color: var(--acento); }
+
+.metric-card__sub {
+  font-size: 11px;
+  color: var(--texto-muted);
+  font-family: var(--font-mono);
+}
